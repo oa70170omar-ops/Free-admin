@@ -1,0 +1,216 @@
+-- Converted Adonis-Style Settings Matrix for Delta
+-- Theme: Matte Black / Yellow Accent Included
+-- Modification: PRIVATE OWNER BYPASS (Only 'seok_mosquito' gets instant control)
+
+local Players = game:Service("Players")
+local Lighting = game:Service("Lighting")
+local LocalPlayer = Players.LocalPlayer
+
+-- ==========================================
+-- 1. PRIVATE OWNER CONFIGURATION DATA
+-- ==========================================
+local Config = {
+	["Ranks"] = {
+		{
+			5,
+			"Owner",
+			{ "seok_mosquito" } -- YOU HAVE INSTANT GLOBAL OWNER CONTROL!
+		},
+		{ 4, "HeadAdmin" },
+		{ 3, "Admin" },
+		{ 2, "Mod" },
+		{ 1, "VIP" },
+		{ 0, "NonAdmin" }
+	},
+	["Gamepasses"] = {
+		[1232573897] = "Mod",
+		[1648843223] = "Admin",
+		[1747695690] = "HeadAdmin"
+	},
+	["Assets"] = { "VIP" }
+}
+
+Config.Groups = {{ [254] = "Admin", [1] = "VIP" }}
+Config.Friends = "NonAdmin"
+Config.VipServerOwner = "NonAdmin"
+Config.FreeAdmin = "NonAdmin" -- Keeps it locked so random players stay non-admin
+Config.Banned = { "", 0 }
+Config.Prefix = ";"
+Config.SplitKey = " "
+Config.BatchKey = ""
+Config.QualifierBatchKey = ","
+
+-- Yellow & Black Theme Settings
+Config.AppTheme = "Black"
+Config.AppThemes = {
+	{ "Black", Color3.fromRGB(10, 10, 10) }
+}
+
+Config.ShowOnlyUsableAndBuyableCommands = true
+Config.DisableBoosterBundles = false
+Config.RankRequiredToViewCommandsIcon = 0
+Config.RankRequiredToViewDashboardIcon = 1
+
+-- Audio Configurations
+Config.NoticeSoundId = 2865227271
+Config.NoticeVolume = 0.1
+Config.NoticePitch = 1
+Config.ErrorSoundId = 2865228021
+Config.ErrorVolume = 0.1
+Config.ErrorPitch = 1
+Config.AlertSoundId = 9161622880
+Config.AlertVolume = 0.5
+Config.AlertPitch = 1
+
+Config.WelcomeBadgeId = 0
+Config.CommandDebounce = true
+Config.SaveRank = true
+Config.LoopCommands = 5
+
+Config.Colors = {
+	{ "r", "Red", Color3.fromRGB(255, 0, 0) },
+	{ "y", "Yellow", Color3.fromRGB(255, 255, 0) },
+	{ "bk", "Black", Color3.fromRGB(0, 0, 0) },
+	{ "w", "White", Color3.fromRGB(255, 255, 255) }
+}
+
+Config.Cmdbar = 2
+Config.Cmdbar2 = 4
+Config.ViewBanland = 3
+Config.RankRequiredToViewPage = {
+	["Commands"] = 0,
+	["Moderation"] = 3,
+	["Revenue"] = 3,
+	["Settings"] = 1
+}
+
+Config.WelcomeRankNotice = true
+Config.WarnIncorrectPrefix = true
+Config.DisableAllNotices = false
+Config.HideWarningsIfBelowRank = 1
+Config.ScaleLimit = 3
+Config.IgnoreScaleLimit = 3
+
+Config.CommandLimits = {
+	["fly"] = { ["Limit"] = 10000, ["IgnoreLimit"] = 3 },
+	["fly2"] = { ["Limit"] = 10000, ["IgnoreLimit"] = 3 },
+	["noclip"] = { ["Limit"] = 10000, ["IgnoreLimit"] = 3 },
+	["noclip2"] = { ["Limit"] = 10000, ["IgnoreLimit"] = 3 },
+	["speed"] = { ["Limit"] = 10000, ["IgnoreLimit"] = 3 },
+	["jumpPower"] = { ["Limit"] = 10000, ["IgnoreLimit"] = 3 }
+}
+
+Config.VIPServerCommandBlacklist = { "permRank", "permBan", "globalAnnouncement" }
+Config.GearBlacklist = { 67798397 }
+Config.IgnoreGearBlacklist = 4
+
+-- Keeps standard requirements, meaning ONLY you (Owner) can use promotions!
+Config.SetCommandRankByName = {
+	["jump"] = "HeadAdmin",
+	["size"] = "Owner",
+	["spin"] = "HeadAdmin",
+	["nightVision"] = "Owner",
+	["hideGuis"] = "Owner",
+	["showGuis"] = "Owner",
+	["cmds"] = "Owner",
+	["bundle"] = "Owner",
+	["god"] = "Owner",
+	["kill"] = "Owner",
+	["teleport"] = "Owner",
+	["bring"] = "Owner",
+	["give"] = "Owner",
+	["handTo"] = "Owner",
+	["sword"] = "Owner",
+	["gear"] = "Owner",
+	["explode"] = "Owner",
+	["fling"] = "Owner",
+	["r15"] = "HeadAdmin",
+	["all"] = "Owner",
+	["buildingtools"] = "Owner",
+	["kick"] = "Owner",
+	["place"] = "Owner",
+	["mute"] = "Owner",
+	["prank"] = "Owner",
+	["insert"] = "Owner",
+	["tempRank"] = "Owner", -- Allows you to temp rank players
+	["ban"] = "Owner",
+	["timeBan"] = "Owner",
+	["directBan"] = "Owner",
+	["permban"] = "Owner",
+	["Teleport"] = "Owner",
+	["music"] = "Owner",
+	["rank"] = "Owner",    -- Allows you to permanently promote players
+	["sellGamepass"] = "Owner",
+	["ranks"] = "Owner",
+	["Volume"] = "Owner",
+	["fog"] = "Owner",
+	["fogColor"] = "Owner",
+	["countdown2"] = "Owner",
+	["countdown"] = "Owner",
+	["sellAsset"] = "Owner",
+	["Unrank"] = "Owner",  -- Allows you to demote players
+	["banland"] = "Owner",
+	["vote"] = "Owner",
+	["damage"] = "Owner",
+	["unRank"] = "Owner",
+	["add"] = "Owner",
+	["disco"] = "Owner",
+	["resetStats"] = "Owner",
+	["time"] = "Owner",
+	["apparate"] = "HeadAdmin",
+	["r6"] = "HeadAdmin",
+	["to"] = "HeadAdmin",
+	["punish"] = "HeadAdmin",
+	["lockplayer"] = "Owner",
+	["chatHijacker"] = "Owner",
+	["ChatHijacker"] = "Owner",
+	["chat"] = "Owner",
+	["lockMap"] = "Owner",
+	["saveMap"] = "Owner",
+	["loadMap"] = "Owner",
+	["permRank"] = "Owner", -- Deep rank command
+	["crash"] = "Owner",
+	["forcePlace"] = "Owner",
+	["shutdown"] = "Owner",
+	["serverLock"] = "Owner",
+	["unban"] = "Owner",
+	["globalAnnouncement"] = "Owner",
+	["globalVote"] = "Owner",
+	["globalAlert"] = "Owner",
+	["follow"] = "Owner",
+	["blur"] = "HeadAdmin",
+	["clone"] = "HeadAdmin",
+	["warp"] = "HeadAdmin",
+	["change"] = "Owner",
+	["subtract"] = "Owner",
+	["cmdbar"] = "Mod",
+	["cmdbar2"] = "HeadAdmin",
+	["fly"] = "VIP"
+}
+
+-- ==========================================
+-- 2. INJECTION LOGIC FOR DEX
+-- ==========================================
+
+print("------ PRIVATE OWNER CONFIG LOADED ------")
+print("Target User: seok_mosquito")
+
+local function OverrideFrameworkSettings()
+	local found = false
+	for _, desc in pairs(game:GetDescendants()) do
+		if desc:IsA("ModuleScript") and (desc.Name == "Settings" or desc.Name == "Config") then
+			local success, result = pcall(function()
+				return require(desc)
+			end)
+			if success and type(result) == "table" then
+				for key, value in pairs(Config) do
+					result[key] = value
+				end
+				found = true
+				print("Successfully bound private keys to system module: " .. desc:GetFullName())
+			end
+		end
+	end
+end
+
+task.spawn(OverrideFrameworkSettings)
